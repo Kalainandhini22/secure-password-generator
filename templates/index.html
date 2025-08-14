@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Password Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Secure Password Generator</h1>
+        <form method="POST">
+            <label>Password Length:
+                <input type="number" name="length" value="12" min="4" max="64">
+            </label><br><br>
+
+            <label><input type="checkbox" name="uppercase" checked> Uppercase Letters</label><br>
+            <label><input type="checkbox" name="lowercase" checked> Lowercase Letters</label><br>
+            <label><input type="checkbox" name="digits" checked> Numbers</label><br>
+            <label><input type="checkbox" name="symbols"> Symbols</label><br><br>
+
+            <button type="submit">Generate Password</button>
+        </form>
+
+        {% if password %}
+            <h2>Your Password:</h2>
+            <p class="password" id="generatedPassword">{{ password }}</p>
+
+            <button onclick="copyPassword()">📋 Copy</button>
+            <button onclick="document.forms[0].submit()">🔄 Regenerate</button>
+            <button onclick="window.location.href='/'">❌ Cancel</button> <!-- Cancel button -->
+            {% endif %}
+    </div>
+    <script>
+function copyPassword() {
+    const passwordText = document.getElementById("generatedPassword").innerText;
+    navigator.clipboard.writeText(passwordText).then(() => {
+        alert("Password copied to clipboard!");
+    });
+}
+</script>
+</body>
+</html>

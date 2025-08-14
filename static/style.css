@@ -1,0 +1,153 @@
+/* Full page gradient background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e1e1e, #121212, #0d7377);
+    background-size: 300% 300%;
+    animation: slideLeft 10s ease-in-out infinite;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* First layer: moves right → left */
+@keyframes slideLeft {
+    0% { background-position: 100% 50%; }
+    50% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Second layer: moves left → right */
+body::before {
+    content: "";
+    position: fixed; /* stays fixed in the viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(225deg, #0d7377, #121212, #1e1e1e);
+    background-size: 300% 300%;
+    animation: slideRight 10s ease-in-out infinite;
+    opacity: 0.4; /* blend effect */
+    z-index: -1; /* behind all content */
+    pointer-events: none; /* don’t block scrolling or clicks */
+}
+
+@keyframes slideRight {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Animated gradient movement */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism container */
+/* Pop-in animation for the main app container */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    animation: popIn 0.8s ease-out;
+    transform-origin: center;
+}
+
+/* Pop-in keyframes */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-30px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05) translateY(5px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* Inputs & Buttons */
+input[type="number"],
+input[type="checkbox"],
+button {
+    margin: 10px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+input[type="number"] {
+    width: 60px;
+    background-color: #2a2a2a;
+    color: white;
+    text-align: center;
+}
+
+/* Labels styling */
+label {
+    display: block;
+    margin: 5px 0;
+}
+
+/* Fancy buttons */
+button {
+    background-color: #03dac6;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin: 5px;
+    box-shadow: 0 0 10px rgba(3, 218, 198, 0.5);
+}
+
+button:hover {
+    background-color: #00bfa5;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(3, 218, 198, 0.8);
+}
+
+/* Password box */
+.password {
+    font-size: 20px;
+    color: #76ff03;
+    word-break: break-word;
+    margin: 20px 0;
+    background: rgba(38, 50, 56, 0.7);
+    padding: 10px;
+    border-radius: 10px;
+    font-family: monospace;
+    opacity: 0;
+    animation: fadeInPassword 0.5s forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInPassword {
+    to { opacity: 1; }
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 500px) {
+    .container {
+        width: 90%;
+    }
+
+    button {
+        width: 100%;
+    }
+}
